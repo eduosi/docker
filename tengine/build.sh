@@ -1,6 +1,6 @@
 #!/bin/bash
 
-TENGINE_VERSION=3.2.0-rc6
+TENGINE_VERSION=3.2.0
 
 function test() {
 	docker build --build-arg TENGINE_VERSION=${TENGINE_VERSION} --force-rm -t eduosi/tengine:${TENGINE_VERSION} .

@@ -45,7 +45,6 @@ RUN set -eux \
        	--error-log-path=/dev/stderr \
        	--with-threads \
        	--with-file-aio \
-		--with-poll_module \
 		--with-http_ssl_module \
 		--with-http_v2_module \
 		--with-http_realip_module \
@@ -58,9 +57,9 @@ RUN set -eux \
 		--with-http_stub_status_module \
 		--with-http_gunzip_module \
 		--with-http_gzip_static_module \
+		--without-poll_module \
 		--without-select_module \
 		--without-http_auth_basic_module \
-		--without-http_uwsgi_module \
 		--without-http_scgi_module \
 		--without-http_memcached_module \
 		--without-http_upstream_keepalive_module \
