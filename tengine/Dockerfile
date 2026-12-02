@@ -168,7 +168,7 @@ RUN set -eux \
 	&& echo "https://mirrors.aliyun.com/alpine/v3.24/community" >> /etc/apk/repositories \
 	&& apk update \
 	&& apk upgrade \
-	&& apk add --no-cache -U bash ca-certificates tzdata pcre2 zlib gd geoip zstd gettext-envsubst \
+	&& apk add --no-cache -U bash gettext-envsubst ca-certificates tzdata pcre2 zlib gd geoip zstd \
    	&& addgroup -S tengine \
    	&& adduser -S -D -H -G tengine -s /sbin/nologin -g "Tengine web server" tengine \
 	&& install -d -m 0755 -o tengine -g tengine /var/tmp/tengine/proxy_temp \
