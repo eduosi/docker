@@ -98,6 +98,7 @@ RUN set -eux \
 	&& rm -fR /usr/local/tengine/html \
 	&& rm -fR /usr/local/tengine/conf/nginx.conf \
 	&& rm -fR /usr/local/tengine/conf/*.default \
+	&& rm -fR /usr/local/tengine/conf/fastcgi.conf \
 	&& rm -fR /usr/local/tengine/conf/fastcgi_params \
 	&& rm -fR /usr/local/tengine/conf/scgi_params \
 	&& rm -fR /usr/local/tengine/conf/uwsgi_params \
