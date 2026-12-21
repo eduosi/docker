@@ -16,8 +16,6 @@ COPY sysctl.d/* /etc/sysctl.d/
 COPY entrypoint.sh /tmp/entrypoint.sh
 
 RUN set -eux \
-	&& echo "https://cdn.alpinelinux.org/v3.24/main" > /etc/apk/repositories	\
-	&& echo "https://cdn.alpinelinux.org/v3.24/community" >> /etc/apk/repositories \
 	&& apk update \
 	&& apk upgrade \
 	&& apk add --no-cache -U --virtual .build-deps gcc g++ make apr-dev apr-util-dev openssl-dev \
@@ -97,8 +95,6 @@ COPY entrypoint.sh /
 WORKDIR /data/project
 
 RUN set -eux \
-	&& echo "https://cdn.alpinelinux.org/v3.24/main" > /etc/apk/repositories	\
-	&& echo "https://cdn.alpinelinux.org/v3.24/community" >> /etc/apk/repositories \
 	&& apk update \
 	&& apk upgrade \
 	&& apk add --no-cache -U ca-certificates tzdata perl mailcap apr apr-util openssl \
