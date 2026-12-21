@@ -1,7 +1,7 @@
 ARG JDK_VERSION=
 
 # base image
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 ARG TARGETARCH
 ARG JDK_VERSION=
