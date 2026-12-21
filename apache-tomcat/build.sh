@@ -2,7 +2,6 @@
 
 TOMCAT_VERSION=
 JDK_VERSION=
-JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 JDK_RELEASE=
 
 function test() {
@@ -15,6 +14,7 @@ function test() {
 }
 
 function build() {
+    JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 	docker buildx build \
         --platform linux/amd64,linux/arm64 \
         --build-arg JDK_VERSION=${JDK_VERSION} \
