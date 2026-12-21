@@ -1,6 +1,7 @@
 #!/bin/bash
 
 JDK_VERSION=
+JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 JDK_RELEASE=
 
 function die() {
@@ -22,6 +23,7 @@ function build() {
         --build-arg JDK_VERSION=${JDK_VERSION} \
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         -t eduosi/openjdk:${JDK_VERSION} \
+        -t eduosi/openjdk:${JDK_MAJOR_VERSION} \
         -t eduosi/openjdk:latest \
         --push .
 }

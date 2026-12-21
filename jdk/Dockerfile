@@ -1,5 +1,5 @@
 # base image
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS builder
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS builder
 
 ARG TARGETARCH
 ARG JDK_VERSION=
@@ -46,7 +46,3 @@ LABEL maintainer="Yong.Teng <eduosi@163.com>" \
 
 COPY --from=builder /app/jdk-${JDK_VERSION}/ /usr/local/jdk-${JDK_VERSION}/
 COPY --from=builder /etc/profile.d/jdk.sh /etc/profile.d/jdk.sh
-
-RUN set -eux \
-	&& echo "https://mirrors.aliyun.com/alpine/v3.24/main" > /etc/apk/repositories	\
-	&& echo "https://mirrors.aliyun.com/alpine/v3.24/community" >> /etc/apk/repositories
