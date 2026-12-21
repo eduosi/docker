@@ -1,7 +1,20 @@
 #!/bin/sh
 
+if [ ! -z "$TIME_ZONE" ]; then
+	zone_file_path="/usr/share/zoneinfo/${TIME_ZONE}"
+
+	if [ -f "$zone_file_path" ]; then
+		install ${zone_file_path} /etc/localtime
+		echo $TIME_ZONE > /etc/timezone
+	else
+	    echo "Invalid time zone: ${TIME_ZONE}"
+	    exit 1;
+	fi
+fi
+
 ulimit -n 655350
 ulimit -u 655350
+
 
 CONFIG_DIR="/usr/local/tengine/conf"
 

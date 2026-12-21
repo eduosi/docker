@@ -133,7 +133,7 @@ COPY --from=builder /usr/share/tengine/ /usr/share/tengine/
 COPY --from=builder /usr/lib/tengine/ /usr/lib/tengine/
 COPY --from=builder /entrypoint.sh /
 
-ENV TIME_ZONE=Asia/Shanghai LANG=zh_CN.UTF-8
+ENV TIME_ZONE=UTC
 
 ENV THREAD_POOL_NAME=default THREAD_MAX_QUEUE=65536
 
@@ -177,8 +177,6 @@ RUN set -eux \
 	&& install -d -m 0755 -o tengine -g tengine /var/tmp/tengine/scgi_temp \
 	&& install -d -m 0755 -o tengine -g tengine /var/tmp/tengine/proxy_temp_dir \
 	&& install -d -m 0755 -o tengine -g tengine /var/tmp/tengine/client_body_temp \
-	&& cp /usr/share/zoneinfo/$TIME_ZONE /etc/localtime \
-	&& echo $TIME_ZONE > /etc/timezone \
 	&& rm -rR /var/cache/apk/*
 
 # 443/udp carries QUIC / HTTP-3.

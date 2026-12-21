@@ -1,6 +1,11 @@
 #!/bin/bash
 
-TENGINE_VERSION=3.2.0
+TENGINE_VERSION=
+
+function die() {
+    printf '%s: error: %s\n' "${0##*/}" "$*" >&2;
+    exit 1;
+}
 
 function test() {
 	docker build --build-arg TENGINE_VERSION=${TENGINE_VERSION} --force-rm -t eduosi/tengine:${TENGINE_VERSION} .
@@ -19,24 +24,38 @@ function usage() {
         echo -e "\nERROR: $ERROR_MSG\n"
     fi
 
-	echo "\
-Usage: build.sh [test | build]
+    if [ -z "$ACTION" ]; then
+        echo "\
+Usage: build.sh test | build --version version
 "
+    else
+       echo "\
+Usage: build.sh ${ACTION} --version version
+"
+    fi
+
+    exit 1;
 }
 
-if [ $# -gt 0 ]; then
-    COMMAND="$1"
-    shift
-else
-    usage ""
-    exit;
+[ $# -gt 0 ] || usage
+ACTION=$1
+shift
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --version)  TENGINE_VERSION=$2; shift 2 ;;
+        -h|--help)  usage 0 ;;
+        *)          die "unknown option: $1" ;;
+    esac
+done
+
+if [ -z "$TENGINE_VERSION" ]; then
+    usage
 fi
 
-if [ "$COMMAND" = "test" ]; then
-	test
-elif [ "$COMMAND" = "build" ]; then
-	build
-else
-    usage "" "$COMMAND is not a valid command!"
-    exit 1;
-fi
+case "$ACTION" in
+    test)  test ;;
+    build)  build ;;
+    -h|--help) usage ;;
+    *) die "unknown action '$ACTION'; expected test|build" ;;
+esac
