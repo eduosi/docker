@@ -37,11 +37,11 @@ function usage() {
 
     if [ -z "$ACTION" ]; then
         echo "\
-Usage: build.sh test | build --version=xxx --release=yyy
+Usage: build.sh test | build --version version --release release
 "
     else
        echo "\
-Usage: build.sh ${ACTION} --version=xxx --release=yyy
+Usage: build.sh ${ACTION} --version version --release release
 "
     fi
 
@@ -56,8 +56,8 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --version)  JDK_VERSION=$2; shift 2 ;;
         --release)  JDK_RELEASE=$2; shift 2 ;;
-        -h|--help)   usage 0 ;;
-        *)           die "unknown option: $1" ;;
+        -h|--help)  usage 0 ;;
+        *)          die "unknown option: $1" ;;
     esac
 done
 
@@ -72,7 +72,6 @@ fi
 case "$ACTION" in
     test)  test ;;
     build)  build ;;
-    apk)  build_apk ;;
     -h|--help) usage ;;
     *) die "unknown action '$ACTION'; expected test|build" ;;
 esac
