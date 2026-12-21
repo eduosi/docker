@@ -64,6 +64,8 @@ RUN set -eux \
    	&& echo "export LD_LIBRARY_PATH=\${LD_LIBRARY_PATH}:/usr/local/apache-tomcat-native/lib" >> /etc/profile.d/tomcat-native.sh
 
 
+ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
+
 # base image
 FROM eduosi/openjdk:${JDK_MAJOR_VERSION}
 
