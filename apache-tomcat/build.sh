@@ -2,6 +2,7 @@
 
 TOMCAT_VERSION=
 JDK_VERSION=
+JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 JDK_RELEASE=
 
 function test() {
@@ -10,7 +11,7 @@ function test() {
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         --build-arg TOMCAT_VERSION=${TOMCAT_VERSION} \
         --force-rm \
-        -t eduosi/apache-tomcat:${JDK_VERSION}-${TOMCAT_VERSION} .
+        -t eduosi/apache-tomcat:jdk-${JDK_MAJOR_VERSION}-${TOMCAT_VERSION} .
 }
 
 function build() {
@@ -19,7 +20,7 @@ function build() {
         --build-arg JDK_VERSION=${JDK_VERSION} \
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         --build-arg TOMCAT_VERSION=${TOMCAT_VERSION} \
-        -t eduosi/apache-tomcat:${JDK_VERSION}-${TOMCAT_VERSION} \
+        -t eduosi/apache-tomcat:jdk-${JDK_MAJOR_VERSION}-${TOMCAT_VERSION} \
         -t eduosi/apache-tomcat:latest \
         --push .
 }

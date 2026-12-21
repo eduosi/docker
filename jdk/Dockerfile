@@ -3,7 +3,7 @@ FROM --platform=$BUILDPLATFORM alpine:3.24 AS builder
 
 ARG TARGETARCH
 ARG JDK_VERSION=
-ARG JAVA_MAJOR_VERSION=${JDK_VERSION%%.*}
+ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 ARG JDK_RELEASE=
 
 WORKDIR /app
@@ -11,13 +11,13 @@ WORKDIR /app
 RUN set -eux \
 	&& case "$TARGETARCH" in \
       amd64) \
-        JDK_FILENAME="OpenJDK${JAVA_MAJOR_VERSION}U-jre_x64_alpine-linux_hotspot_${JDK_VERSION}_${JDK_RELEASE}.tar.gz" ;; \
+        JDK_FILENAME="OpenJDK${JDK_MAJOR_VERSION}U-jre_x64_alpine-linux_hotspot_${JDK_VERSION}_${JDK_RELEASE}.tar.gz" ;; \
       arm64) \
-        JDK_FILENAME="OpenJDK${JAVA_MAJOR_VERSION}U-jre_aarch64_alpine-linux_hotspot_${JDK_VERSION}_${JDK_RELEASE}.tar.gz" ;; \
+        JDK_FILENAME="OpenJDK${JDK_MAJOR_VERSION}U-jre_aarch64_alpine-linux_hotspot_${JDK_VERSION}_${JDK_RELEASE}.tar.gz" ;; \
       *) \
         echo "Unsupported architecture: $TARGETARCH" && exit 1 ;; \
     esac \
-   	&& wget "https://github.com/adoptium/temurin${JAVA_MAJOR_VERSION}-binaries/releases/download/jdk-${JDK_VERSION}%2B${JDK_RELEASE}/${JDK_FILENAME}" \
+   	&& wget "https://github.com/adoptium/temurin${JDK_MAJOR_VERSION}-binaries/releases/download/jdk-${JDK_VERSION}%2B${JDK_RELEASE}/${JDK_FILENAME}" \
    	&& tar zxvf ${JDK_FILENAME}
 
 RUN set -eux \
