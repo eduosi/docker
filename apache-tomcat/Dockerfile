@@ -37,7 +37,7 @@ RUN set -eux \
 	&& mv jdk-${JDK_VERSION}+${JDK_RELEASE} /usr/local/jdk-${JDK_VERSION}
 
 RUN set -eux \
-   	&& wget https://archive.apache.org/tomcat/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz \
+   	&& wget https://archive.apache.org/dist/tomcat/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz \
    	&& tar zxvf apache-tomcat-${TOMCAT_VERSION}.tar.gz
 
 RUN set -eux \
