@@ -4,6 +4,11 @@ TOMCAT_VERSION=
 JDK_VERSION=
 JDK_RELEASE=
 
+function die() {
+    printf '%s: error: %s\n' "${0##*/}" "$*" >&2;
+    exit 1;
+}
+
 function test() {
 	docker build \
         --build-arg JDK_VERSION=${JDK_VERSION} \
