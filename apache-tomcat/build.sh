@@ -14,6 +14,7 @@ function test() {
 }
 
 function build() {
+    TOMCAT_MAJOR_VERSION=${TOMCAT_VERSION%%.*}
     JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 	docker buildx build \
         --platform linux/amd64,linux/arm64 \
@@ -21,6 +22,7 @@ function build() {
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         --build-arg TOMCAT_VERSION=${TOMCAT_VERSION} \
         -t eduosi/apache-tomcat:jdk-${JDK_MAJOR_VERSION}-${TOMCAT_VERSION} \
+        -t eduosi/apache-tomcat:jdk-${JDK_MAJOR_VERSION}-${TOMCAT_MAJOR_VERSION} \
         -t eduosi/apache-tomcat:latest \
         --push .
 }
