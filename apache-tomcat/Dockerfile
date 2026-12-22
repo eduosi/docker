@@ -42,7 +42,6 @@ RUN set -eux \
    	&& cd apache-tomcat-${TOMCAT_VERSION}/bin \
    	&& tar zxvf tomcat-native.tar.gz \
    	&& cd tomcat-native-*-src/native \
-   	&& ls -la /usr/local/jdk-${JDK_VERSION} \
    	&& ./configure --prefix=/usr/local/apache-tomcat-native --with-java-home=/usr/local/jdk-${JDK_VERSION} --with-apr=/usr --with-ssl=/usr \
 	&& make -j"$(nproc)" \
 	&& make install
