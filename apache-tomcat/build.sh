@@ -64,7 +64,7 @@ while [ $# -gt 0 ]; do
         --jdk-version)  JDK_VERSION=$2; shift 2 ;;
         --jdk-release)  JDK_RELEASE=$2; shift 2 ;;
         -h|--help)      usage 0 ;;
-        *)              die "unknown option: $1" ;;
+        *)              die "unknown ${ACTION} option: $1" ;;
     esac
 done
 
