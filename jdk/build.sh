@@ -9,11 +9,13 @@ function die() {
 }
 
 function test() {
+    JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 	docker build \
         --build-arg JDK_VERSION=${JDK_VERSION} \
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         --force-rm \
-        -t eduosi/openjdk:${JDK_VERSION} .
+        -t eduosi/openjdk:${JDK_VERSION} \
+        -t eduosi/openjdk:${JDK_MAJOR_VERSION} .
 }
 
 function build() {
