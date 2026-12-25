@@ -44,3 +44,8 @@ LABEL maintainer="Yong.Teng <eduosi@163.com>" \
   org.opencontainers.image.licenses="GPLv2 AND CE"
 
 COPY --from=builder /app/jdk-${JDK_VERSION}/ /usr/local/jdk-${JDK_VERSION}/
+
+RUN set -eux \
+  && apk update \
+  && apk upgrade \
+  && apk add --no-cache -U ca-certificates tzdata bash
