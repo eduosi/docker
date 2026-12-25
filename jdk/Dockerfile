@@ -48,4 +48,5 @@ COPY --from=builder /app/jdk-${JDK_VERSION}/ /usr/local/jdk-${JDK_VERSION}/
 RUN set -eux \
   && apk update \
   && apk upgrade \
-  && apk add --no-cache -U ca-certificates tzdata bash
+  && apk add --no-cache -U ca-certificates tzdata bash \
+  && rm -rR /var/cache/apk/*
