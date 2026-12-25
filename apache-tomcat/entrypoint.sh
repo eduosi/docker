@@ -35,5 +35,6 @@ replace_variables
 echo '#!/bin/sh' > ${CATALINA_BASE}/bin/setenv.sh
 echo 'export CATALINA_OPTS="-Dcatalina.connector.bufferSize='${CONNECTOR_BUFFER_SIZE}'"' >> ${CATALINA_BASE}/bin/setenv.sh
 echo 'export CATALINA_OUT=/dev/stdout' >> ${CATALINA_BASE}/bin/setenv.sh
+echo 'export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/apache-tomcat-native/lib' >> ${CATALINA_BASE}/bin/setenv.sh
 
 exec "$@"

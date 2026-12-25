@@ -59,8 +59,7 @@ RUN set -eux \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.bat \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.tar.gz \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src \
-  && echo "#!/bin/sh" > /etc/profile.d/tomcat-native.sh \
-  && echo "export LD_LIBRARY_PATH=\${LD_LIBRARY_PATH}:/usr/local/apache-tomcat-native/lib" >> /etc/profile.d/tomcat-native.sh
+  && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
 
 
 # base image
@@ -86,8 +85,7 @@ ENV CATALINA_TMPDIR=/var/tmp/apache-tomcat
 COPY --from=builder /app/apache-tomcat-${TOMCAT_VERSION}/ /usr/local/apache-tomcat/
 COPY --from=builder /usr/local/apache-tomcat-native/ /usr/local/apache-tomcat-native/
 COPY --from=builder /etc/sysctl.d/ /etc/sysctl.d/
-COPY --from=builder /etc/profile.d/tomcat-native.sh /etc/profile.d/
-# COPY --from=builder /entrypoint.sh /
+COPY --from=builder /entrypoint.sh /
 
 COPY entrypoint.sh /
 
@@ -96,7 +94,7 @@ WORKDIR /data/project
 RUN set -eux \
 	&& apk update \
 	&& apk upgrade \
-	&& apk add --no-cache -U ca-certificates tzdata perl mailcap apr apr-util openssl \
+	&& apk add --no-cache -U perl mailcap apr apr-util openssl \
 	&& install -d /var/log/apache-tomcat \
 	&& chmod +x /entrypoint.sh \
 	&& rm -rR /var/cache/apk/*
