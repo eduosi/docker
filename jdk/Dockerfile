@@ -22,17 +22,16 @@ RUN set -eux \
 
 RUN set -eux \
 	&& mv jdk-${JDK_VERSION}+${JDK_RELEASE}-jre jdk-${JDK_VERSION} \
-  && mv jdk-${JDK_VERSION}/conf/sdp/sdp.conf.template jdk-${JDK_VERSION}/conf/sdp/sdp.conf \
-	&& install -d jdk-${JDK_VERSION}/bin.new \
-  && echo "#!/bin/sh" > /etc/profile.d/jdk.sh \
-  && echo "export JAVA_HOME=/usr/local/jdk-${JDK_VERSION}" >> /etc/profile.d/jdk.sh \
-  && echo "export PATH=\${PATH}:\${JAVA_HOME}/bin" >> /etc/profile.d/jdk.sh
+  && mv jdk-${JDK_VERSION}/conf/sdp/sdp.conf.template jdk-${JDK_VERSION}/conf/sdp/sdp.conf
 
 
 # base image
 FROM alpine:3.24
 
 ARG JDK_VERSION=
+
+ENV JAVA_HOME=/usr/local/jdk-${JDK_VERSION}
+ENV PATH=${PATH}:${JAVA_HOME}/bin
 
 LABEL maintainer="Yong.Teng <eduosi@163.com>" \
 	description="OpenJDK JDK ${JDK_VERSION}." \
@@ -45,4 +44,3 @@ LABEL maintainer="Yong.Teng <eduosi@163.com>" \
   org.opencontainers.image.licenses="GPLv2 AND CE"
 
 COPY --from=builder /app/jdk-${JDK_VERSION}/ /usr/local/jdk-${JDK_VERSION}/
-COPY --from=builder /etc/profile.d/jdk.sh /etc/profile.d/jdk.sh
