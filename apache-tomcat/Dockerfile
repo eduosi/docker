@@ -47,7 +47,7 @@ RUN set -eux \
 	&& make install
 
 RUN set -eux \
-	&& sed 's#${catalina\.base}/logs#/var/log/apache-tomcat#g' /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties \
+	&& sed -i 's#${catalina\.base}/logs#/var/log/apache-tomcat#g' /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties \
 	&& sed -i '\#\[\/manager\]#d' /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties \
 	&& sed -i '\#\[\/host-manager\]#d' /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/lib/src.zip \
@@ -58,5 +58,50 @@ RUN set -eux \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/RUNNING.txt \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.bat \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.tar.gz \
-  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src \
-  && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
+  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src
+
+
+# base image
+FROM eduosi/openjdk:${JDK_VERSION%%.*}
+
+ARG TOMCAT_VERSION=
+
+LABEL maintainer="Yong.Teng <eduosi@163.com>" \
+	description="Apache Tomcat ${TOMCAT_VERSION}." \
+	version="${TOMCAT_VERSION}" \
+	org.opencontainers.image.title="Apache Tomcat" \
+  org.opencontainers.image.description="Apache Tomcat ${TOMCAT_VERSION}" \
+ 	org.opencontainers.image.version="${TOMCAT_VERSION}" \
+  org.opencontainers.image.url="https://hub.docker.com/eduosi/apache-tomcat" \
+ 	org.opencontainers.image.source="https://tomcat.apache.org/" \
+  org.opencontainers.image.licenses="Apache License v2"
+
+ENV THREAD_POOL_MIN_SPARETHREADS=25 THREAD_POOL_MAX_THREADS=500 THREAD_POOL_MAX_QUEUE_SIZE=100 THREAD_POOL_MAX_IDLE_TIME=50000 EXECUTOR_TERMINATION_TIMEOUT_MILLIS=5000
+ENV CONNECTOR_CONNECTION_TIMEOUT=10000 CONNECTOR_MAX_KEEPALIVE_REQUESTS=250 CONNECTOR_BUFFER_SIZE=8192 CONNECTOR_ACCEPT_COUNT=1000
+
+ENV CATALINA_TMPDIR=/var/tmp/apache-tomcat
+
+COPY --from=builder /app/apache-tomcat-${TOMCAT_VERSION}/ /usr/local/apache-tomcat/
+COPY --from=builder /usr/local/apache-tomcat-native/ /usr/local/apache-tomcat-native/
+COPY --from=builder /etc/sysctl.d/ /etc/sysctl.d/
+COPY --from=builder /entrypoint.sh /
+
+COPY entrypoint.sh /
+
+WORKDIR /data/project
+
+RUN set -eux \
+	&& apk update \
+	&& apk upgrade \
+	&& apk add --no-cache -U perl mailcap apr apr-util openssl \
+	&& install -d /var/log/apache-tomcat \
+	&& chmod +x /entrypoint.sh \
+	&& rm -rR /var/cache/apk/*
+
+EXPOSE 8080
+
+# SIGQUIT is Apache Tomcat's graceful shutdown signal.
+STOPSIGNAL SIGQUIT
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD [ "/usr/local/apache-tomcat/bin/catalina.sh", "run" ]
