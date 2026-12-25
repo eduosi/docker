@@ -10,6 +10,7 @@ function die() {
 }
 
 function test() {
+    JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 	docker build \
         --build-arg JDK_VERSION=${JDK_VERSION} \
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
