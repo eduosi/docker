@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
+ARG JDK_VERSION=
+
 # base image
 FROM alpine:3.25 AS builder
 
@@ -61,8 +63,6 @@ RUN set -eux \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src \
   && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
 
-
-ARG JDK_VERSION=
 
 # base image
 FROM eduosi/openjdk:${JDK_VERSION%%.*}
