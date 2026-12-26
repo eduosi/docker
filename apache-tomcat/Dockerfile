@@ -60,8 +60,7 @@ RUN set -eux \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/RUNNING.txt \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.bat \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.tar.gz \
-  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src \
-  && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
+  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src
 
 
 # base image
@@ -99,8 +98,6 @@ RUN set -eux \
 	&& apk add --no-cache -U perl mailcap apr apr-util openssl \
 	&& install -d /var/log/apache-tomcat \
 	&& chmod +x /entrypoint.sh \
-  && cat /usr/local/apache-tomcat/conf/logging.properties \
-  && ls -la /usr/local/apache-tomcat/* \
 	&& rm -rR /var/cache/apk/*
 
 EXPOSE 8080
