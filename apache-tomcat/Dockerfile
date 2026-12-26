@@ -1,11 +1,10 @@
 # syntax=docker/dockerfile:1.7
 
-ARG JDK_VERSION=
-
 # base image
 FROM alpine:3.25 AS builder
 
 ARG TARGETARCH
+ARG JDK_VERSION=
 ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 ARG JDK_RELEASE=
 ARG TOMCAT_VERSION=
