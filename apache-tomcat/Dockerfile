@@ -62,6 +62,8 @@ RUN set -eux \
   && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
 
 
+ARG JDK_VERSION=
+
 # base image
 FROM eduosi/openjdk:${JDK_VERSION%%.*}
 
