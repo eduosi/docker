@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1.7
 
 ARG JDK_VERSION=
-ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 
 # base image
 FROM alpine:3.25 AS builder
 
 ARG TARGETARCH
+ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 ARG JDK_RELEASE=
 ARG TOMCAT_VERSION=
 ARG TOMCAT_MAJOR_VERSION=${TOMCAT_VERSION%%.*}
@@ -64,7 +64,7 @@ RUN set -eux \
 
 
 # base image
-FROM eduosi/openjdk:21
+FROM eduosi/openjdk:${JDK_VERSION%%.*}
 
 ARG TOMCAT_VERSION=
 
