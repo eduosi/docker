@@ -62,7 +62,7 @@ RUN set -eux \
 
 
 # base image
-FROM eduosi/openjdk:${JDK_MAJOR_VERSION}
+FROM eduosi/openjdk:21
 
 ARG TOMCAT_VERSION=
 
