@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1.7
+
 ARG JDK_VERSION=
 ARG JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 
