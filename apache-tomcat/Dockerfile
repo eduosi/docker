@@ -98,7 +98,9 @@ RUN set -eux \
 	&& apk upgrade \
 	&& apk add --no-cache -U perl mailcap apr apr-util openssl \
 	&& install -d /var/log/apache-tomcat \
-	&& chmod +x /entrypoint.sh \
+	&& chmod +x /entrypoint.sh \ \
+  && cat /usr/local/apache-tomcat/conf/logging.properties \
+  && ls -la /usr/local/apache-tomcat/* \
 	&& rm -rR /var/cache/apk/*
 
 EXPOSE 8080
