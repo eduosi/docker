@@ -58,7 +58,8 @@ RUN set -eux \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/RUNNING.txt \
   && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.bat \
  	&& rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/*.tar.gz \
-  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src
+  && rm -fR /app/apache-tomcat-${TOMCAT_VERSION}/bin/tomcat-native-*-src \
+  && cat /app/apache-tomcat-${TOMCAT_VERSION}/conf/logging.properties
 
 
 # base image
