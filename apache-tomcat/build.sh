@@ -12,6 +12,8 @@ function die() {
 function test() {
     JDK_MAJOR_VERSION=${JDK_VERSION%%.*}
 	docker build \
+        --progress=plain \
+        --no-cache \
         --build-arg JDK_VERSION=${JDK_VERSION} \
         --build-arg JDK_RELEASE=${JDK_RELEASE} \
         --build-arg TOMCAT_VERSION=${TOMCAT_VERSION} \
