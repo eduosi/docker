@@ -70,3 +70,4 @@ RUN set -eux \
     --with-zip=/usr \
   && make -j"$(nproc)" \
   && make install
+  && install php.ini-production /usr/local/php/etc/php.ini
