@@ -1,5 +1,5 @@
 # base image
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS builder
+FROM --platform=$BUILDPLATFORM alpine:3.25
 
 ARG TARGETARCH
 ARG PHP_VERSION=
@@ -49,8 +49,6 @@ RUN set -eux \
     --with-pdo-mysql=mysqlnd \
     --with-pgsql \
     --with-pdo-pgsql \
-    --without-sqlite3 \
-    --without-pdo-sqlite \
     --with-enchant \
     --with-gettext=/usr \
     --with-kerberos \

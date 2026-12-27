@@ -1,7 +1,6 @@
 #!/bin/bash
 
 PHP_VERSION=
-JDK_RELEASE=
 
 function die() {
     printf '%s: error: %s\n' "${0##*/}" "$*" >&2;
@@ -10,19 +9,17 @@ function die() {
 
 function test() {
 	docker build \
+        --progress=plain \
         --build-arg PHP_VERSION=${PHP_VERSION} \
         --force-rm \
-        -t eduosi/php:${PHP_VERSION} .
+        -t eduosi/php:dev-${PHP_VERSION} .
 }
 
 function build() {
-    PHP_MAJOR_VERSION=${PHP_VERSION%%.*}
 	docker buildx build \
         --platform linux/amd64,linux/arm64 \
         --build-arg PHP_VERSION=${PHP_VERSION} \
-        -t eduosi/php:${PHP_VERSION} \
-        -t eduosi/php:${PHP_MAJOR_VERSION} \
-        -t eduosi/php:latest \
+        -t eduosi/php:dev-${PHP_VERSION} \
         --push .
 }
 
