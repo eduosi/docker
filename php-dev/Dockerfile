@@ -69,5 +69,5 @@ RUN set -eux \
     --with-zlib-dir=/usr \
     --with-zip=/usr \
   && make -j"$(nproc)" \
-  && make install
+  && make install \
   && install php.ini-production /usr/local/php/etc/php.ini
